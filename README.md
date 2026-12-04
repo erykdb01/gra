@@ -1,60 +1,65 @@
-# OSTATNI PERON
+# 🚉 OSTATNI PERON
 
-Gra 2D w stylu pixel-art, inspirowana *Papers, Please* i *Death and Taxes*.
-Powstaje w Unity 6 (6000.6.0f1, URP 2D).
+> *Pasażerów pozostało: 1.*
 
-## O czym jest gra
+**Pixel-artowy horror psychologiczny w stylu *Papers, Please* i *Death and Taxes*.**
+Jesteś konduktorem nocnego pociągu **Linii 13**. Każdej nocy na peronie czeka 13 osób. Sprawdzasz dokumenty, przesłuchujesz pasażerów, szukasz anomalii i decydujesz: **WPUŚĆ** albo **ODMÓW**.
 
-Jesteś konduktorem nocnego pociągu **Linia 13**. Na peronie czekają pasażerowie, a ty decydujesz, kto wsiądzie. Sprawdzasz po kolei:
+Tylko że nie wszyscy w kolejce żyją. Niektórzy nigdy nie istnieli. A ktoś zna twój numer służbowy: **K-13-0013**.
 
-**bilet → dokument → system kolejowy → lista pasażerów → rozmowa**
+**Wersja:** 1.9 (4 grudnia 2026)  
+**Silnik:** Unity 6 (6000.6.0f1), URP 2D  
+**Języki:** polski, angielski, ukraiński  
+**Najnowszy kod:** gałąź [`feature/my-feature`](../../tree/feature/my-feature)
 
-Na tej podstawie wpuszczasz albo odmawiasz.
+---
 
-## Pasażerowie
+## 🆕 Co nowego w 1.9
 
-Każdy pasażer należy do jednej z trzech kategorii. Gra nie mówi, do której, więc musisz to ustalić z dokumentów i rozmowy:
+### 💰 Pensja, mandaty i łapówki
+- **5 zł** za każdą dobrą decyzję.
+- Za każdy błąd dostajesz **upomnienie**: pierwsze to ostrzeżenie, kolejne kosztują coraz więcej.
+- Pasażerowie wsuwają pod szybę **koperty z pieniędzmi**. Weźmiesz? Kontrola Dyrekcji może to wykryć, a inspektor Kruk sam przeszuka szufladę.
 
-- **Żywi** – zwykli podróżni, wszystko się zgadza.
-- **Zmarli** – ludzie, którzy już nie żyją, ale stoją przed tobą.
-- **Nieistniejący** – osoby, które według dokumentów nigdy nie powinny były się urodzić.
+### 🏠 Poranek w domu
+Po każdej nocy wracasz do mieszkania przy **Kolejowej 13**.
+- Płacisz za czynsz, jedzenie, ogrzewanie i lekarstwa.
+- Twoja rodzina, **Ewa, Zosia i Helena**, może głodować, marznąć, chorować i umrzeć.
+- Dwa niezapłacone czynsze i czeka cię **eksmisja**.
+- W **kiosku kolejowym** kupisz 9 ulepszeń: termos, radio z podpowiedziami, lupę, różaniec, regulamin z adnotacjami...
 
-Zagadka polega na drobnych rozbieżnościach między źródłami: w imieniu, dacie urodzenia, statusie w bazie lub w rejestrze.
+> ⚠️ Od dziewiątej nocy na stole leży zdjęcie rodzinne. Lepiej go nie odwracać.
 
-## Główny dylemat
+### 📰 Gazeta „Kurier Nocny”
+Co rano gazeta pisze o tym, co zrobiłeś: o wpuszczonych zmarłych, łapówkach, wyrzuconym gapowiczu, wagonie 13. W sumie ponad 30 nagłówków i dziwne ogłoszenia drobne.
 
-Przepisy mówią jedno, a sumienie czasem drugie. Zasady zmieniają się z dnia na dzień. Czasem trzeba się trzymać reguł, a czasem można komuś pomóc, ale nie bez konsekwencji.
+### 👻 Więcej grozy
+- **7 nowych wydarzeń:** gapowicz, telegram z Dyrekcji, mróz, list od córki, portfel pod ławką, kontrola, odbicie w szybie.
+- **Nowe postacie:** Zosia i Ewa Ostoja. Kim są i dlaczego czekają na peronie?
+- Przy wysokim stresie słyszysz **szepty**.
+- **14 nowych wpisów w Kodeksie** i **8 nowych osiągnięć**.
 
-## Pociąg reaguje na twoje błędy
+---
 
-Pociąg nie jest tylko tłem. Jeśli wpuścisz kogoś, kogo nie powinieneś, albo odmówisz komuś, kto miał prawo jechać, pociąg to zauważy i zareaguje.
+## 🎮 Jak się gra
 
-## Zakończenie
+1. Pasażer podchodzi do okienka, a jego dokumenty lądują na biurku.
+2. Porównujesz **bilet, dowód, bazę kolejową, rejestr** i inne dokumenty, które odblokowujesz z kolejnymi nocami (9 rodzajów).
+3. Zadajesz pytania. Pasażerowie kłamią, kręcą i mówią półprawdy.
+4. Patrzysz na nich: **żywi oddychają parą, a nieistniejący nie rzucają cienia.**
+5. Przybijasz pieczątkę.
 
-Gra kończy się twistem: pasażerem, o którym cały czas decydowałeś, jesteś ty sam.
+Każdy pasażer ma jedną z 8 ukrytych prawd: **żywy, martwy, nieistniejący, zmieniony, pętla, podszywacz, echo, nieznany**. Gra nigdy nie mówi tego wprost.
 
-## Plan rozwoju
+## 📖 Tryby gry
+- **Kampania:** 12 nocy, 7 aktów, powracające postacie i **5 zakończeń**.
+- **Nocna Zmiana:** nieskończony tryb z rosnącym poziomem trudności i rekordami.
 
-1. **Prototyp** (jest): losowi pasażerowie, cztery panele dokumentów, przyciski WPUŚĆ i ODMÓW, wynik zmiany po 10 pasażerach.
-2. Przeciąganie dokumentów, pieczątki i rozmowy z pasażerami.
-3. Cykl dni ze zmieniającymi się zasadami.
-4. Pociąg reagujący na błędy.
-5. Fabuła i zakończenie z twistem.
-6. Grafika pixel-art, muzyka i dźwięki.
-7. Testy, poprawki i premiera na **Steam**.
+## ▶️ Uruchomienie
+1. Pobierz gałąź `feature/my-feature`.
+2. Otwórz projekt w Unity Hub (Unity 6000.6.0f1).
+3. Otwórz scenę `Assets/Scenes/MainMenu.unity` i naciśnij Play.
+4. Budowanie: menu **Ostatni Peron → Build Windows (Desktop)**.
 
-## Status
-
-Wczesny prototyp, bez docelowej grafiki i dźwięku. Pełna gra to kwestia miesięcy pracy.
-
-## Wymagania
-
-- Unity 6 (6000.6.0f1)
-- Universal Render Pipeline (2D)
-- TextMeshPro, Input System
-
-## Autorzy
-
-- **Illia** (iansky)
-- **Eryk** (erykdb)
-- **Emilia**
+## 👥 Autorzy
+**Illia** (iansky) · **Eryk** (erykdb) · **Emilia**
