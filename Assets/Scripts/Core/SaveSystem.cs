@@ -57,6 +57,13 @@ public static class SaveSystem
         if (d.story.flags == null) d.story.flags = new System.Collections.Generic.List<string>();
         if (d.story.skillXp == null || d.story.skillXp.Length != 5) d.story.skillXp = new int[5];
         if (d.endless.skillXp == null || d.endless.skillXp.Length != 5) d.endless.skillXp = new int[5];
+        if (d.story.famHunger == null || d.story.famHunger.Length != 3) d.story.famHunger = new int[3];
+        if (d.story.famCold == null || d.story.famCold.Length != 3) d.story.famCold = new int[3];
+        if (d.story.famSick == null || d.story.famSick.Length != 3) d.story.famSick = new int[3];
+        if (d.story.famDead == null || d.story.famDead.Length != 3) d.story.famDead = new bool[3];
+        if (d.story.upgrades == null) d.story.upgrades = new System.Collections.Generic.List<string>();
+        if (d.version < 3) { d.version = 3; if (d.story.money <= 0 && !d.story.started) d.story.money = 20; }
+        d.story.money = Mathf.Max(0, d.story.money);
         d.settings.master = Mathf.Clamp01(d.settings.master);
         d.settings.music = Mathf.Clamp01(d.settings.music);
         d.settings.sfx = Mathf.Clamp01(d.settings.sfx);

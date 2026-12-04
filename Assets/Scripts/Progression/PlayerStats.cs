@@ -40,7 +40,7 @@ public static class PlayerStats
     public static int AddStress(int raw)
     {
         if (raw <= 0) { Stress = Mathf.Clamp(Stress + raw, 0, MaxStress); return raw; }
-        float k = 1f - 0.05f * (SkillSystem.Level(Skill.Composure) - 1);
+        float k = (1f - 0.05f * (SkillSystem.Level(Skill.Composure) - 1)) * Economy.StressFactor;
         int add = Mathf.Max(1, Mathf.RoundToInt(raw * k));
         Stress = Mathf.Clamp(Stress + add, 0, MaxStress);
         return add;

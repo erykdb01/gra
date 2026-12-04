@@ -26,6 +26,7 @@ public class HudPanel : MonoBehaviour
     TrainSystem train;
     int shiftScore;
     float nextRefresh;
+    int money = -1;                 // -1 = no money display (Night Shift)
 
     public bool StatusOpen { get { return status != null && status.gameObject.activeSelf; } }
 
@@ -77,7 +78,7 @@ public class HudPanel : MonoBehaviour
         conLabel.text = Loc.T("SUMIENIE", "CONSCIENCE");
         disLabel.text = Loc.T("DYSCYPLINA", "DISCIPLINE");
         strLabel.text = Loc.T("STRES", "STRESS");
-        hint.text = Loc.T("ESC pauza   TAB status", "ESC pause   TAB status");
+        hint.text = Loc.T("ESC pauza   TAB status", "ESC pause   TAB status") + (money >= 0 ? "   <color=#F0C86A>" + money + " zł</color>" : "");
         if (stTitle != null)
         {
             stTitle.text = Loc.T("STATUS KONDUKTORA", "CONDUCTOR STATUS");
@@ -137,6 +138,14 @@ public class HudPanel : MonoBehaviour
     public void SetTrain(TrainSystem t) { train = t; }
     public void SetScore(int score) { shiftScore = score; }
 
+    // Savings shown in the compact HUD (-1 hides it).
+    public void SetMoney(int zl)
+    {
+        if (zl == money) return;
+        money = zl;
+        RefreshLabels();
+    }
+
     // ---------------- status panel ----------------
 
     void BuildStatus(Canvas canvas)
@@ -181,7 +190,8 @@ public class HudPanel : MonoBehaviour
         }
 
         stScore = UIKit.Text("Score", status, "", 26, UIKit.Light, TextAlignmentOptions.TopLeft);
-        UIKit.Anchor(stScore.rectTransform, UIKit.BL, UIKit.BL, UIKit.BL, new Vector2(40, 18), new Vector2(700, 36));
+        UIKit.Anchor(stScore.rectTransform, UIKit.BL, UIKit.BL, UIKit.BL, new Vector2(40, 18), new Vector2(820, 36));
+        stScore.enableAutoSizing = true; stScore.fontSizeMin = 14; stScore.fontSizeMax = 26;
 
         TextMeshProUGUI cl;
         Button close = UIKit.MakeButton("Close", status, "", new Vector2(260, 52), new Color(0.6f, 0.85f, 0.6f), 24, out cl);
@@ -235,6 +245,9 @@ public class HudPanel : MonoBehaviour
             sVal[i].text = Loc.T("Poz. ", "Lv ") + lvl + (lvl >= SkillSystem.MaxLevel ? " MAX" : "");
         }
         stScore.text = Loc.T("WYNIK ZMIANY: ", "SHIFT SCORE: ") + shiftScore;
+        if (Economy.Active)
+            stScore.text += "    " + Loc.T("OSZCZĘDNOŚCI: ", "SAVINGS: ") + Economy.Money + " zł   " + Loc.T("TA NOC: ", "TONIGHT: ") +
+                            (Economy.NightIncome >= 0 ? "+" : "") + Economy.NightIncome + " zł";
     }
 
     public void ToggleStatus()
@@ -266,7 +279,7 @@ public class HudPanel : MonoBehaviour
     {
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
-        if (kb.tabKey.wasPressedThisFrame && Time.timeScale > 0f && !DocumentInspector.IsOpen) ToggleStatus();
+        if (kb.tabKey.wasPressedThisFrame && Time.timeScale > 0f && !DocumentInspector.IsOpen && (StatusOpen || UIState.Modal == 0)) ToggleStatus();
         if (StatusOpen)
         {
             if (kb.escapeKey.wasPressedThisFrame) { UIState.ConsumeEsc(); CloseStatus(); }

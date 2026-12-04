@@ -19,6 +19,18 @@ public static class Flag
     public const string MetInspector = "MetInspector";
     public const string ErasedRegistry = "ErasedRegistry";
     public const string RestoredRegistry = "RestoredRegistry";
+    // economy and home
+    public const string TookBribe = "TookBribe";
+    public const string Evicted = "Evicted";
+    public const string FamilyDied = "FamilyDied";
+    public const string LostFamily = "LostFamily";
+    public const string SawEmptyHome = "SawEmptyHome";
+    public const string MetZosia = "MetZosia";
+    public const string MetEwa = "MetEwa";
+    public const string KeptWallet = "KeptWallet";
+    public const string ThrewOutStowaway = "ThrewOutStowaway";
+    public const string HidStowaway = "HidStowaway";
+    public const string ReadLetter = "ReadLetter";
 
     public static string Helped(string who) { return "HelpedPassenger_" + who; }
     public static string Denied(string who) { return "DeniedPassenger_" + who; }

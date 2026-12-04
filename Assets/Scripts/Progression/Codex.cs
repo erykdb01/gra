@@ -239,6 +239,47 @@ public static class Codex
             "Za peronem 13 jest jeszcze jeden. Nie ma go w Rejestrze, więc jest jedynym miejscem, gdzie kolej nie sięga.",
             "Behind platform 13 there is one more. It is not in the Registry, so it is the only place the railway cannot reach.");
 
+        // ---- HOME AND MONEY ----
+        Add("eco_family", CodexCategory.People, "Rodzina Ostojów", "The Ostoja Family",
+            "Ewa, żona. Zosia, córka, dziewięć lat. Helena, matka. Mieszkanie przy Kolejowej 13, dwa pokoje, piec kaflowy, który dymi. Czekają na ciebie co rano.",
+            "Ewa, your wife. Zosia, your daughter, nine years old. Helena, your mother. A flat at 13 Kolejowa Street, two rooms and a tiled stove that smokes. They wait for you every morning.");
+        Add("eco_citation", CodexCategory.Rules, "Upomnienia", "Citations",
+            "Każdy błąd to upomnienie Dyrekcji. Pierwsze w nocy jest tylko ostrzeżeniem. Każde kolejne kosztuje więcej: 5 zł, 10 zł, 15 zł...",
+            "Every mistake earns a Directorate citation. The first of the night is only a warning. Each next one costs more: 5 zł, 10 zł, 15 zł...");
+        Add("eco_bribe", CodexCategory.Rules, "Koperty", "Envelopes",
+            "Niektórzy pasażerowie wsuwają pod szybę pieniądze. Wzięcie koperty to zysk, ale sumienie i dyscyplina na tym cierpią, a kontrola może wykryć łapówkę i zażądać podwójnej kwoty.",
+            "Some passengers push money under the glass. Taking an envelope pays, but your conscience and discipline suffer, and an audit may uncover the bribe and demand twice the sum.");
+        Add("loc_kiosk", CodexCategory.Locations, "Kiosk kolejowy", "The Railway Kiosk",
+            "Budka przy wejściu na peron. Sprzedawca nie ma twarzy, którą dałoby się zapamiętać, ale zawsze ma to, czego potrzebujesz.",
+            "A booth by the entrance to the platform. The vendor has no face you could remember, but always has what you need.");
+        Add("evt_stowaway", CodexCategory.Events, "Gapowicz", "The Stowaway",
+            "Chłopak bez biletu w przedsionku wagonu. Regulamin mówi jedno, buty z dziurami mówią drugie.",
+            "A boy without a ticket in the vestibule of a car. The rules say one thing, his holed shoes say another.");
+        Add("evt_telegram", CodexCategory.Events, "Telegram z Dyrekcji", "A Telegram From the Directorate",
+            "Dyrekcja nagradza i karze telegramem. Nikt nie wie, kto je wysyła ani skąd zna wszystkie twoje decyzje.",
+            "The Directorate rewards and punishes by telegram. No one knows who sends them or how they know every decision you make.");
+        Add("evt_cold", CodexCategory.Events, "Mróz", "The Frost",
+            "Noc, w której szron pokrywa szyby od środka. Węgiel drożeje, a oddech zamarza w powietrzu.",
+            "A night when frost covers the windows from the inside. Coal gets dearer and breath freezes in the air.");
+        Add("evt_letter", CodexCategory.Events, "List z domu", "A Letter From Home",
+            "Listy od Zosi przynosi chłopak z zajezdni. Z czasem stemple pocztowe zaczynają pokazywać tę samą datę.",
+            "Letters from Zosia are brought by a boy from the depot. Over time the postmarks begin to show the same date.");
+        Add("evt_wallet", CodexCategory.Events, "Portfel pod ławką", "The Wallet Under the Bench",
+            "Ktoś zgubił portfel na peronie. Nikt nie patrzy. Kolej zawsze patrzy.",
+            "Someone lost a wallet on the platform. No one is looking. The railway is always looking.");
+        Add("evt_glass", CodexCategory.Events, "Szyba okienka", "The Booth Glass",
+            "W szybie widać kogoś za twoimi plecami. Ma twoją twarz, tylko starszą.",
+            "In the glass you see someone behind you. He has your face, only older.");
+        Add("ppl_zosia", CodexCategory.People, "Zosia Ostoja", "Zosia Ostoja",
+            "Twoja córka. Urodzona w 1978, ma dziewięć lat. Wciąż ma dziewięć lat. Pyta, czy wsiądziesz tym razem.",
+            "Your daughter. Born in 1978, she is nine years old. She is still nine years old. She asks whether you will board this time.");
+        Add("ppl_ewa", CodexCategory.People, "Ewa Ostoja", "Ewa Ostoja",
+            "Twoja żona. Pielęgniarka. Ostatni raz widziałeś ją w oknie wagonu 13 listopada 1987.",
+            "Your wife. A nurse. You last saw her at a carriage window on 13 November 1987.");
+        Add("unk_family", CodexCategory.Unknown, "Puste mieszkanie", "The Empty Flat",
+            "13.11.1987 pociąg Linii 13 wypadł z torów za stacją 12. Zginęły trzy osoby z rodziny kolejarza. Kolejarz był na służbie. Od tamtej pory płaci czynsz za mieszkanie, w którym nikt nie mieszka.",
+            "On 13.11.1987 the Line 13 train left the rails past station 12. Three members of a railwayman's family died. The railwayman was on duty. Ever since, he has paid rent for a flat where no one lives.");
+
         // ---- RULES: one entry per story night ----
         for (int i = 0; i < StoryData.Nights.Count; i++)
         {

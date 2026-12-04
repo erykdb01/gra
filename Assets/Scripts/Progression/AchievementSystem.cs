@@ -57,6 +57,14 @@ public static class AchievementSystem
         A("fourteen", "CZTERNASTY", "FOURTEEN", "Zobacz, jak liczba pasażerów się zmienia.", "See the passenger count change.", true);
         A("mirror", "ODBICIE", "MIRROR", "Znajdź swoje zdjęcie na cudzym dokumencie.", "Find your own photo on someone else's document.", true);
         A("nameless", "BEZ NAZWISKA", "NAMELESS", "Wpuść człowieka bez dokumentów.", "Admit the man without papers.", true);
+        A("corrupt", "KOPERTA", "THE ENVELOPE", "Weź 5 łapówek.", "Take 5 bribes.");
+        A("incorruptible", "NIEPRZEKUPNY", "INCORRUPTIBLE", "Odmów przyjęcia 5 łapówek.", "Refuse 5 bribes.");
+        A("shopper", "STAŁY KLIENT", "REGULAR CUSTOMER", "Kup 5 rzeczy w kiosku kolejowym.", "Buy 5 items at the railway kiosk.");
+        A("rich", "ODŁÓŻ NA CZARNĄ GODZINĘ", "RAINY DAY FUND", "Zgromadź 150 zł oszczędności.", "Save up 150 zł.");
+        A("provider", "ŻYWICIEL RODZINY", "PROVIDER", "Dotrwaj do końca kampanii, nie tracąc nikogo z rodziny.", "Finish the campaign without losing anyone in your family.");
+        A("evicted", "EKSMISJA", "EVICTED", "Strać mieszkanie przez niezapłacony czynsz.", "Lose the flat over unpaid rent.", true);
+        A("empty_home", "PUSTE MIESZKANIE", "THE EMPTY FLAT", "Spójrz na zdjęcie rodzinne.", "Look at the family photo.", true);
+        A("daughter", "TATO?", "DAD?", "Wpuść Zosię do pociągu.", "Let Zosia board the train.", true);
         A("insomnia", "BEZSENNOŚĆ", "INSOMNIA", "Zostaw menu głównego włączone na dwie minuty.", "Leave the main menu running for two minutes.", true);
     }
 
@@ -93,6 +101,7 @@ public static class AchievementSystem
         if (admitted && p.truth == PassengerTruth.Dead) Unlock("dead_man_walking");
         if (admitted && p.sympathetic) { HelpedBeggars++; if (HelpedBeggars >= 5) Unlock("merciful"); }
         if (admitted && p.storyId != null && p.storyId.StartsWith("nodocs")) Unlock("nameless");
+        if (admitted && p.storyId != null && p.storyId.StartsWith("zosia")) Unlock("daughter");
     }
 
     public static void OnAnomaly(string id)

@@ -33,6 +33,8 @@ public class GameManager : MonoBehaviour
     DocumentInspector inspector;
     PauseMenu pause;
     SoundFX sfx;
+    HomeUI home;
+    NewspaperUI paper;
     GameObject portraitRoot;
     Image portraitImage;
     readonly List<DraggableDocument> docs = new List<DraggableDocument>();
@@ -170,6 +172,8 @@ public class GameManager : MonoBehaviour
         clock = ClockUI.Create(canvas);
         overlay = Overlay.Create(canvas);
         results = ShiftResultsUI.Create(canvas);
+        home = HomeUI.Create(canvas);
+        paper = NewspaperUI.Create(canvas);
         sfx = SoundFX.Create(gameObject);
         trainSys = TrainSystem.Create(gameObject, train);
         horror = HorrorManager.Create(gameObject, lighting, train, stage);
@@ -280,6 +284,9 @@ public class GameManager : MonoBehaviour
         if (label != null) label.color = UIKit.Ink;
     }
 
+    // Mistakes allowed tonight (the annotated rulebook from the kiosk adds one).
+    int MaxMistakes { get { return day == null || day.maxMistakes < 0 ? -1 : day.maxMistakes + Economy.MistakeBonus; } }
+
     // ---------- main flow ----------
 
     string NightInfo()
@@ -388,6 +395,7 @@ public class GameManager : MonoBehaviour
         AnomalySystem.FoundThisShift = 0;
         Codex.NewThisShift.Clear();
         PlayerStats.Relax(20);
+        Economy.BeginNight(day, endless ? -1 : nightIndex);
         DocumentSystem.CurrentDate = day.date;
         revealTruth = day.act > 0 ? day.act <= 3 : day.level < 3;
         PassengerGenerator.ResetDeck();
@@ -407,12 +415,19 @@ public class GameManager : MonoBehaviour
         Codex.Unlock(endless ? "rule_endless" : "rule_n" + nightIndex, true);
         if (fresh > 0) ToastUI.Show(Loc.T("KODEKS", "CODEX"), Loc.T("Nowe wpisy: ", "New entries: ") + fresh, new Color(0.55f, 0.75f, 0.95f));
 
+        // the morning paper (Story Mode, from the second night on)
+        if (!endless && nightIndex >= 1) yield return paper.Show(nightIndex, day.date);
+
         // briefing
         string head = endless
             ? Loc.T("NOCNA ZMIANA: POZIOM ", "NIGHT SHIFT: LEVEL ") + (nightIndex + 1)
             : Loc.T("NOC ", "NIGHT ") + (nightIndex + 1) + ": " + day.title.ToUpper();
         string body = (endless ? "" : "<color=#8FA6C8>" + day.actTitle + "</color>\n\n") + day.briefing +
                       Loc.T("\n\nZASADA: ", "\n\nRULE: ") + day.rule;
+        string radio = endless ? null : Economy.RadioHint(day);
+        if (!string.IsNullOrEmpty(radio)) body += "\n\n<color=#E0C070>" + radio + "</color>";
+        if (!endless && Economy.Active)
+            body += "\n\n<size=80%><color=#9AA0B4>" + Loc.T("Pensja: ", "Wage: ") + Economy.Wage + Loc.T(" zł za każdą dobrą decyzję. Oszczędności: ", " zł for every good decision. Savings: ") + Economy.Money + " zł.</color></size>";
         sfx.PlayMusic("shift");
         yield return overlay.Show(head, body, Loc.T("ROZPOCZNIJ ZMIANĘ", "START THE SHIFT"), null, null, true);
 
@@ -540,6 +555,18 @@ public class GameManager : MonoBehaviour
         RefreshScore();
         sfx.Click();
 
+        // under heavy stress the conductor starts hearing things (Story, act 3+)
+        if (!isPlayer && !endless && day.act >= 3 && PlayerStats.Stress >= 55 && Random.value < 0.3f)
+        {
+            yield return new WaitForSeconds(0.6f);
+            dialogue.Interject(Whisper());
+            sfx.Whisper();
+            lighting.FlickerLantern(0.4f);
+        }
+
+        // an envelope under the glass
+        if (!isPlayer && current.bribe > 0 && Economy.Active) yield return BribeOffer(current);
+
         // events that need the passenger at the booth
         if (!isPlayer) yield return PlayEventsAt(events, index, true);
         if (failed) { CleanupPassenger(); yield break; }
@@ -641,6 +668,7 @@ public class GameManager : MonoBehaviour
                 if (!admit && p.aggressive) SkillSystem.Give(Skill.Authority, 5);
                 if (PlayerStats.Stress > 50) SkillSystem.Give(Skill.Composure, 3);
 
+                Economy.OnCorrect();
                 if (!admit && p.sympathetic)
                 {
                     PlayerStats.AddConscience(-1);
@@ -660,6 +688,8 @@ public class GameManager : MonoBehaviour
                 PlayerStats.AddDiscipline(-1);
                 PlayerStats.AddReputation(-3);
                 sfx.Bad();
+                Economy.OnMistake(admit ? Loc.T("wpuszczenie pasażera wbrew zasadzie", "admitting a passenger against the rule")
+                                        : Loc.T("odmowa pasażerowi uprawnionemu do przejazdu", "refusing a passenger entitled to travel"));
 
                 if (admit)
                 {
@@ -685,12 +715,12 @@ public class GameManager : MonoBehaviour
                                 "Mistake. The passenger was: ",
                                 p.female ? "Помилка. Це була пасажирка: " : "Помилка. Це був пасажир: ") + truthName + ".";
                 }
-                if (day.maxMistakes >= 0 && report.mistakes > day.maxMistakes)
+                if (MaxMistakes >= 0 && report.mistakes > MaxMistakes)
                 {
                     failed = true;
                     failTitle = Loc.T("ZWOLNIONY", "FIRED");
                     failText = Loc.T("Zbyt wiele błędów w jedną noc. Dyrekcja zabiera ci mundur.\n\nBłędy tej nocy: ", "Too many mistakes in one night. The Directorate takes your uniform.\n\nMistakes tonight: ") +
-                               report.mistakes + Loc.T(" (limit: ", " (limit: ", " (ліміт: ") + day.maxMistakes + ")";
+                               report.mistakes + Loc.T(" (limit: ", " (limit: ", " (ліміт: ") + MaxMistakes + ")";
                 }
             }
             if (!revealTruth) msg = correct ? Loc.T("Decyzja zapisana.", "Decision recorded.") : Loc.T("Decyzja zapisana. Coś jest nie tak.", "Decision recorded. Something is off.");
@@ -717,9 +747,14 @@ public class GameManager : MonoBehaviour
             }
             else msg = Loc.T("Twoja decyzja.", "Your decision.");
             report.correct += correct ? 1 : 0;
+            Economy.OnUnjudged();
             sfx.Click();
             correct = true;   // nothing is a "mistake" tonight
         }
+
+        // a bribe taken from this passenger may come back to bite
+        string bribeMsg = Economy.AfterBribeDecision(p, admit);
+        if (!string.IsNullOrEmpty(bribeMsg)) msg += " " + bribeMsg;
 
         if (timedOut)
         {
@@ -799,7 +834,8 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            StoryManager.Commit(nightIndex + 1, Mathf.RoundToInt(trainSys.Integrity));
+            StoryProgress sp = SaveSystem.Data.story;
+            sp.lastMistakes = report.mistakes; sp.lastAdmitted = report.admitted; sp.lastDenied = report.denied;
         }
 
         string head = Loc.T("ZMIANA UKOŃCZONA", "SHIFT COMPLETE") + (report.Perfect ? "  -  " + Loc.T("BEZ BŁĘDU", "PERFECT") : "");
@@ -811,6 +847,29 @@ public class GameManager : MonoBehaviour
         }
         sfx.PlayMusic("menu");
         yield return results.Show(report, head, outro, Loc.T("NASTĘPNA NOC", "NEXT NIGHT"), Loc.T("MENU GŁÓWNE", "MAIN MENU"), PassengersPerNight);
+
+        if (!endless)
+        {
+            if (results.Choice == 1)
+            {
+                // leaving now: the morning is settled automatically
+                Economy.AutoSettle(nightIndex);
+                StoryManager.Commit(nightIndex + 1, Mathf.RoundToInt(trainSys.Integrity));
+                BackToMenu();
+                while (true) yield return null;
+            }
+
+            // the morning at home
+            sfx.PlayMusic("menu");
+            yield return home.Show(nightIndex);
+            if (home.Notes.Count > 0)
+            {
+                yield return overlay.Show(Loc.T("W DOMU", "AT HOME"), string.Join("\n\n", home.Notes.ToArray()), Loc.T("DALEJ", "CONTINUE"), null, null, true);
+            }
+            RefreshHud();
+            StoryManager.Commit(nightIndex + 1, Mathf.RoundToInt(trainSys.Integrity));
+        }
+
         if (results.Choice == 1)
         {
             BackToMenu();
@@ -865,6 +924,8 @@ public class GameManager : MonoBehaviour
         string id = StoryManager.CalculateEnding(playerAdmitted);
         string title, text;
         StoryManager.EndingText(id, out title, out text);
+        text += Economy.EndingEpilogue();
+        if (Economy.DeadCount == 0 && !Economy.HomeRevealed) AchievementSystem.Unlock("provider");
 
         sfx.SetAutoMusic(false);
         sfx.PlayMusic("ending");
@@ -894,6 +955,59 @@ public class GameManager : MonoBehaviour
         }
         BackToMenu();
         while (true) yield return null;
+    }
+
+    static readonly string[] whispersPl =
+    {
+        "<color=#8C93A8><i>(ktoś szepcze tuż za szybą: \"K-13-0013...\")</i></color>",
+        "<color=#8C93A8><i>(przez chwilę pasażer ma twoją twarz)</i></color>",
+        "<color=#8C93A8><i>(z kolejki dochodzi dziecięcy głos: \"Tato?\")</i></color>",
+        "<color=#8C93A8><i>(słyszysz, jak ktoś liczy do trzynastu. I zaczyna od nowa.)</i></color>",
+        "<color=#8C93A8><i>(pieczątka na biurku jest mokra, choć jej nie używałeś)</i></color>",
+        "<color=#8C93A8><i>(w szybie odbija się więcej osób, niż stoi na peronie)</i></color>",
+        "<color=#8C93A8><i>(ktoś woła cię po imieniu z wnętrza pociągu)</i></color>"
+    };
+    static readonly string[] whispersEn =
+    {
+        "<color=#8C93A8><i>(someone whispers right behind the glass: \"K-13-0013...\")</i></color>",
+        "<color=#8C93A8><i>(for a moment the passenger has your face)</i></color>",
+        "<color=#8C93A8><i>(a child's voice from the queue: \"Dad?\")</i></color>",
+        "<color=#8C93A8><i>(you hear someone counting to thirteen. And starting again.)</i></color>",
+        "<color=#8C93A8><i>(the stamp on the desk is wet, though you have not used it)</i></color>",
+        "<color=#8C93A8><i>(the glass reflects more people than stand on the platform)</i></color>",
+        "<color=#8C93A8><i>(someone calls your name from inside the train)</i></color>"
+    };
+
+    static string Whisper()
+    {
+        int i = Random.Range(0, whispersPl.Length);
+        return Loc.T(whispersPl[i], whispersEn[i]);
+    }
+
+    // A passenger who should stay behind pushes an envelope under the glass.
+    IEnumerator BribeOffer(PassengerData p)
+    {
+        dialogue.SetInteractable(false);
+        string who = p.female ? Loc.T("Pasażerka", "The passenger") : Loc.T("Pasażer", "The passenger");
+        string line = Loc.T(who + " rozgląda się i wsuwa pod szybę kopertę. W środku " + p.bribe + " zł.\n\n\"Nikt nie musi wiedzieć. Proszę tylko przybić pieczątkę.\"",
+                            who + " glances around and slides an envelope under the glass. Inside: " + p.bribe + " zł.\n\n\"No one needs to know. Just stamp it, please.\"");
+        sfx.Paper();
+        overlay.SetBackground(new Color(0.02f, 0.02f, 0.05f, 0.8f));
+        yield return overlay.Show(Loc.T("KOPERTA", "ENVELOPE"), line,
+            Loc.T("WEŹ PIENIĄDZE", "TAKE THE MONEY"), Loc.T("ODSUŃ KOPERTĘ", "PUSH IT BACK"), null, false);
+        overlay.SetBackground(new Color(0.02f, 0.02f, 0.05f, 0.95f));
+        if (overlay.Choice == 0)
+        {
+            Economy.TakeBribe(p);
+            dialogue.Interject(Loc.T("\"Wiedziałem, że się dogadamy.\"", "\"I knew we would understand each other.\""));
+        }
+        else
+        {
+            Economy.RefuseBribe(p);
+            dialogue.Interject(Loc.T("\"Szkoda. Myślałem, że jest pan rozsądny.\"", "\"A pity. I thought you were a reasonable man.\""));
+        }
+        dialogue.SetInteractable(true);
+        RefreshHud();
     }
 
     // ---------- helpers ----------
@@ -946,6 +1060,7 @@ public class GameManager : MonoBehaviour
     void RefreshHud()
     {
         hud.SetMeters(PlayerStats.Conscience, PlayerStats.Discipline, PlayerStats.Stress, PlayerStats.MaxStress);
+        hud.SetMoney(Economy.Active ? Economy.Money : -1);
         float s = PlayerStats.Stress01;
         train.SetStress(s);
         sfx.SetStress(s);
@@ -960,7 +1075,7 @@ public class GameManager : MonoBehaviour
         if (passengerNumber == 0) remaining = PassengersPerNight;
         string mode = endless ? Loc.T("POZIOM ", "LEVEL ") + (nightIndex + 1) : Loc.T("NOC ", "NIGHT ") + (nightIndex + 1);
         string time = ((clockMinutes / 60) % 24).ToString("00") + ":" + (clockMinutes % 60).ToString("00");
-        string mist = !day.judged ? Loc.T("Decyduj sam", "Decide for yourself") : Loc.T("Błędy: ", "Mistakes: ") + (report != null ? report.mistakes : 0) + "/" + day.maxMistakes;
+        string mist = !day.judged ? Loc.T("Decyduj sam", "Decide for yourself") : Loc.T("Błędy: ", "Mistakes: ") + (report != null ? report.mistakes : 0) + "/" + MaxMistakes;
         string t = day.timeLimit > 0f && shownSeconds >= 0 ? "   T-" + shownSeconds : "";
         ui.SetScore(mode + "   " + time + "   " + Loc.T("POZOSTAŁO: ", "REMAINING: ") + remaining + "   " + mist + t);
     }

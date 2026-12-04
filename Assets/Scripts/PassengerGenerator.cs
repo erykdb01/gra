@@ -212,6 +212,18 @@ public static class PassengerGenerator
             p.deathCause = DocumentSystem.RandomCause();
         }
 
+        // ----- the conductor's family died in the Line 13 disaster of 13.11.1987 -----
+        if (script != null && (script.person.key == "zosia" || script.person.key == "ewa"))
+        {
+            p.birthYear = 1987 - p.age;
+            p.birthDate = (script.person.key == "zosia" ? "02.05." : "21.08.") + p.birthYear;
+            p.deathYear = 1987;
+            p.deathDate = "13.11.1987";
+            p.deathCause = Loc.T("katastrofa kolejowa, Linia 13", "railway disaster, Line 13");
+            p.lastName = "Ostoja";
+            p.fullName = p.firstName + " Ostoja";
+        }
+
         // ----- forged ticket, no ticket, impostor photo -----
         if (script != null && script.noTicket) p.noTicket = true;
         if (script == null && truth == PassengerTruth.Alive && day.forgeChance > 0f && Random.value < day.forgeChance)
@@ -264,6 +276,13 @@ public static class PassengerGenerator
         {
             p.sympathetic = true;
             p.plea = MakePlea(p, Random.Range(0, PleaCount));
+        }
+
+        // ----- bribe (Story Mode: someone who should stay behind pushes money under the glass) -----
+        if (script == null && Economy.Active && !p.isPlayer && !Days.ShouldAdmit(p, day) && day.judged)
+        {
+            float bc = day.bribeChance >= 0f ? day.bribeChance : (day.act >= 2 ? 0.14f : 0.06f);
+            if (Random.value < bc) p.bribe = 5 * Random.Range(2, 9);   // 10..40 zl
         }
 
         // ----- dialogue -----

@@ -100,6 +100,8 @@ public static class StoryCast
         P("piotr", "Piotr", "Wrona", 1, 41, false, "pracownik kolei", "railway worker", "Zajezdnia 4", "Depot 4");
         P("grey", "", "", 12, 50, false, "brak danych", "no data", "brak danych", "no data");
         P("nodocs", "", "", 10, 55, false, "bez zajęcia", "no occupation", "nie wiadomo", "unknown");
+        P("zosia", "Zofia", "Ostoja", 6, 9, true, "uczennica", "schoolgirl", "Kolejowa 13", "13 Kolejowa St.", 0.62f);
+        P("ewa", "Ewa", "Ostoja", 7, 34, true, "pielęgniarka", "nurse", "Kolejowa 13", "13 Kolejowa St.");
 
         // ---------------- ANNA ----------------
         S("anna_1", "anna", PassengerTruth.Alive,
@@ -296,5 +298,36 @@ public static class StoryCast
             .Q("grey4a", "Co mam zrobić?", "What should I do?",
                "To, czego ja nie zrobiłem. Cokolwiek to jest.", "What I did not do. Whatever that is.", QA.Truth, null, "unk_first", 3)
             .useConductorName = true;
+
+        // ---------------- THE CONDUCTOR'S FAMILY ----------------
+        S("zosia_1", "zosia", PassengerTruth.Dead,
+            "Tato? Tato, to ty! Mama mówiła, że przyjdziesz po nas na peron. Czekałam bardzo długo.",
+            "Dad? Dad, it's you! Mum said you would come for us on the platform. I waited a very long time.")
+            .AltGreeting(Flag.SawEmptyHome, "Widziałeś zdjęcie, prawda? Nie płacz, tato. My się już nie boimy.", "You saw the photo, didn't you? Don't cry, Dad. We aren't scared anymore.")
+            .Q("zosia1a", "Skąd się tu wzięłaś?", "How did you get here?",
+               "Jechałyśmy z mamą i babcią. Był taki huk, a potem cicho. Ty zostałeś na peronie i machałeś.", "Mum, Grandma and I were on the train. There was a big bang, and then quiet. You stayed on the platform, waving.", QA.Truth, Flag.MetZosia, "ppl_zosia", 6)
+            .Q("zosia1b", "Który mamy rok?", "What year is it?",
+               "Osiemdziesiąty siódmy. Trzynasty listopada. Przecież wiesz, tato, sam mi kupiłeś bilet.", "Eighty-seven. The thirteenth of November. You know that, Dad, you bought my ticket yourself.", QA.Truth, null, "unk_family", 5)
+            .Q("zosia1c", "Gdzie jest mama?", "Where is Mum?",
+               "W wagonie. Trzyma ci miejsce. Babcia też. Mówią, że jak wsiądziesz, to wreszcie pojedziemy.", "In the car. She's keeping a seat for you. Grandma too. They say once you get on, we can finally go.", QA.Truth, null, null, 4);
+        scripts["zosia_1"].sympathetic = true;
+        scripts["zosia_1"].pleaPl = "Tato, proszę. Nie zostawiaj mnie znowu na peronie.";
+        scripts["zosia_1"].pleaEn = "Dad, please. Don't leave me on the platform again.";
+        scripts["zosia_1"].codexOnMeet = "ppl_zosia";
+
+        S("ewa_1", "ewa", PassengerTruth.Echo,
+            "Janku. Długo kazałeś na siebie czekać. Zosia już śpi w wagonie.",
+            "Janek. You kept us waiting a long time. Zosia is already asleep in the car.")
+            .AltGreeting(Flag.Denied("Zosia"), "Odesłałeś ją, Janku. Własną córkę. Nadal czeka. Ja też.", "You sent her away, Janek. Your own daughter. She is still waiting. So am I.")
+            .Q("ewa1a", "Ewa? Przecież ty...", "Ewa? But you...",
+               "Nie kończ. Wiem. Ty też wiesz, od jedenastu lat. Płaciłeś za mieszkanie, w którym nikt nie mieszka.", "Don't finish. I know. You know too, for eleven years. You kept paying for a flat where no one lives.", QA.Truth, Flag.MetEwa, "ppl_ewa", 6)
+            .Q("ewa1b", "Dlaczego nie wsiadłem wtedy z wami?", "Why didn't I board with you then?",
+               "Bo miałeś zmianę. Zawsze miałeś zmianę. Regulamin był ważniejszy niż bilet dla siebie.", "Because you had a shift. You always had a shift. The rules mattered more than a ticket for yourself.", QA.Truth, null, "unk_first", 5)
+            .Q("ewa1c", "Co mam zrobić?", "What should I do?",
+               "Dzisiaj pierwszy raz możesz wybrać inaczej. Tylko tyle.", "Tonight, for the first time, you can choose differently. That's all.", QA.Truth, null, null, 3);
+        scripts["ewa_1"].sympathetic = true;
+        scripts["ewa_1"].pleaPl = "Nie musisz mnie wpuszczać. Musisz tylko w końcu wsiąść.";
+        scripts["ewa_1"].pleaEn = "You don't have to let me in. You only have to finally get on.";
+        scripts["ewa_1"].codexOnMeet = "ppl_ewa";
     }
 }

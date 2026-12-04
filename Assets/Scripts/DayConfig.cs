@@ -45,6 +45,7 @@ public class DayConfig
     public float anomalyChance;                // chance of an extra hidden anomaly on a document
     public float orderChance;                  // chance of a Directorate order
     public float timeLimit;                    // seconds per passenger (0 = no limit)
+    public float bribeChance = -1f;            // chance that a "should be denied" passenger offers money (-1 = by act)
     public int docMask = 15;                   // which documents are available (bit per DocumentType)
     public bool judged = true;                 // false: nobody checks your decisions
     public bool finalDay;                      // the last passenger is the conductor

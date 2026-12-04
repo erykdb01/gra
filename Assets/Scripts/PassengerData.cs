@@ -64,6 +64,8 @@ public class PassengerData
     public string greeting;      // what the passenger says first
     public bool sympathetic;
     public string plea;
+    public int bribe;            // zloty pushed under the glass (0 = no bribe)
+    public bool bribeTaken;
 
     // --- story ---
     public bool isPlayer;

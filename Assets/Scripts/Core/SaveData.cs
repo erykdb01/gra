@@ -32,6 +32,19 @@ public class StoryProgress
     public int endingId = -1;
     public List<string> flags = new List<string>();
     public int[] skillXp = new int[5];
+
+    // ---- economy and home (Papers, Please style) ----
+    public int money = 20;                      // savings in zloty
+    public int[] famHunger = new int[3];        // 0 fed .. 3 starving (0 Ewa, 1 Zosia, 2 Helena)
+    public int[] famCold = new int[3];          // 0 warm .. 3 freezing
+    public int[] famSick = new int[3];          // 0 healthy, >0 nights spent ill
+    public bool[] famDead = new bool[3];
+    public int rentMissed;                      // rents missed in a row
+    public bool evicted;
+    public List<string> upgrades = new List<string>();
+    public int bribesTaken, bribesRefused, finesTotal, earnedTotal;
+    // last night, for the morning newspaper
+    public int lastMistakes, lastAdmitted, lastDenied, lastBribes, lastDeaths;
 }
 
 [Serializable]
@@ -50,7 +63,7 @@ public class EndlessStats
 [Serializable]
 public class SaveData
 {
-    public int version = 2;
+    public int version = 3;
     public SettingsData settings = new SettingsData();
     public StoryProgress story = new StoryProgress();
     public EndlessStats endless = new EndlessStats();
