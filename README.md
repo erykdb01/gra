@@ -62,4 +62,4 @@ Każdy pasażer ma jedną z 8 ukrytych prawd: **żywy, martwy, nieistniejący, z
 4. Budowanie: menu **Ostatni Peron → Build Windows (Desktop)**.
 
 ## 👥 Autorzy
-**Illia** (iansky) · **Eryk** (erykdb) · **Emilia**
+**Illia** (anskyi999)
