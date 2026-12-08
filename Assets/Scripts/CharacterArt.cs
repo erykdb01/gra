@@ -11,11 +11,13 @@ public class CharStyle
     public Color32 hat = new Color32(70, 60, 50, 255);
     public Color32 scarf = new Color32(200, 60, 60, 255);
     public Color32 accent = new Color32(120, 90, 60, 255);
-    public int hairStyle;   // 0 short, 1 bald, 2 long, 3 bun, 4 braid
+    public Color32 streak = new Color32(60, 200, 190, 255);   // dyed strand / hair ties (alt looks)
+    public int hairStyle;   // 0 short, 1 bald, 2 long, 3 bun, 4 braid, 5 bob with fringe, 6 pigtails, 7 long with a dyed strand
     public int hatStyle;    // 0 none, 1 flat cap, 2 fedora, 3 peaked cap, 4 beanie, 5 headscarf, 6 nurse cap, 7 helmet
     public int coatKind;    // 0 jacket, 1 long coat, 2 dress, 3 robe
     public int accessory;   // 0 none, 1 cane, 2 briefcase, 3 handbag, 4 backpack, 5 tool bag, 6 lantern
     public bool hasScarf, hasVest, buttons;
+    public bool boots, choker;   // tall boots, a choker (alt looks)
 }
 
 // All animation frames of one character.
@@ -107,6 +109,36 @@ public static class CharacterArt
         return passengers[look];
     }
 
+    // The alternative girls waiting on the platform in the main menu (purely decorative).
+    public const int AltCount = 3;
+    static readonly CharFrames[] alts = new CharFrames[AltCount];
+
+    public static CharFrames Alt(int i)
+    {
+        i = Mathf.Clamp(i, 0, AltCount - 1);
+        if (alts[i] == null) alts[i] = Build(AltStyle(i), false);
+        return alts[i];
+    }
+
+    static CharStyle AltStyle(int i)
+    {
+        switch (i)
+        {
+            case 0: // purple hair with a teal strand, black jacket, backpack
+                return new CharStyle { skin = C(236, 200, 176), hair = C(120, 60, 170), streak = C(60, 200, 190), hairStyle = 7, hatStyle = 0,
+                                       coat = C(30, 28, 34), pants = C(40, 36, 52), shoes = C(18, 16, 20), coatKind = 0,
+                                       accessory = 4, accent = C(90, 24, 40), boots = true, choker = true };
+            case 1: // teal bob with a fringe, long black coat, handbag
+                return new CharStyle { skin = C(240, 212, 196), hair = C(40, 180, 170), hairStyle = 5, hatStyle = 0,
+                                       coat = C(24, 22, 28), pants = C(26, 24, 30), shoes = C(16, 14, 18), coatKind = 1,
+                                       accessory = 3, accent = C(110, 30, 60), boots = true, choker = true };
+            default: // pink pigtails, black beanie, dark purple hoodie
+                return new CharStyle { skin = C(226, 186, 156), hair = C(240, 120, 180), streak = C(20, 20, 24), hairStyle = 6, hatStyle = 4,
+                                       hat = C(24, 24, 28), coat = C(70, 30, 90), pants = C(30, 30, 36), shoes = C(18, 16, 20), coatKind = 0,
+                                       boots = true };
+        }
+    }
+
     public static CharFrames Conductor()
     {
         if (conductor == null) conductor = Build(ConductorStyle(), true);
@@ -160,6 +192,15 @@ public static class CharacterArt
         B(9, rLift, 11, 11, s.pants);
         B(4, lLift, 7, lLift + 1, s.shoes);
         B(9, rLift, 12, rLift + 1, s.shoes);
+        if (s.boots)
+        {
+            B(4, lLift, 7, lLift + 4, s.shoes);
+            B(9, rLift, 12, rLift + 4, s.shoes);
+            P(5, lLift + 3, C(150, 150, 160));
+            P(10, rLift + 3, C(150, 150, 160));
+            B(4, lLift, 7, lLift, Shade(s.shoes, 0.6f));
+            B(9, rLift, 12, rLift, Shade(s.shoes, 0.6f));
+        }
 
         // coat / dress / robe
         int k = s.coatKind;
@@ -205,6 +246,12 @@ public static class CharacterArt
         {
             B(4, 21, 11, 22, s.scarf);
             B(8, 15, 9, 20, s.scarf);
+        }
+
+        if (s.choker)
+        {
+            B(5, 23, 10, 23, C(18, 16, 22));
+            P(8, 23, C(200, 200, 215));
         }
 
         // left arm
@@ -288,6 +335,19 @@ public static class CharacterArt
                 break;
             case 4:
                 B(4, 30, 11, 31, h); B(4, 26, 4, 29, h); B(2, 16, 3, 29, h); P(2, 15, C(200, 60, 60));
+                break;
+            case 5:
+                B(4, 30, 11, 31, h); B(4, 29, 6, 29, h); B(3, 24, 4, 30, h); B(11, 24, 12, 30, h);
+                B(3, 24, 3, 30, Shade(h, 0.8f)); B(12, 24, 12, 30, Shade(h, 0.8f));
+                break;
+            case 6:
+                B(4, 30, 11, 31, h); B(4, 27, 4, 29, h);
+                B(1, 21, 2, 29, h); B(13, 21, 14, 29, h);
+                B(1, 28, 2, 28, s.streak); B(13, 28, 14, 28, s.streak);
+                break;
+            case 7:
+                B(4, 30, 11, 31, h); B(3, 17, 4, 30, h); B(12, 18, 12, 30, h);
+                B(9, 30, 11, 31, s.streak); B(12, 20, 12, 30, s.streak);
                 break;
         }
 

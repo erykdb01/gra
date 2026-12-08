@@ -18,6 +18,8 @@ public class MainMenu : MonoBehaviour
     TrainView train;
     LightingController lighting;
     CharacterView conductor, ghost;
+    readonly List<CharacterView> alts = new List<CharacterView>();
+    float nextAltTurn;
     Image logoImg, subtitleBg;
     TextMeshProUGUI introText, counterText, hintText;
     Image polishBtn, englishBtn, ukrainianBtn;
@@ -150,6 +152,12 @@ public class MainMenu : MonoBehaviour
         ghost.SetFeet(-260f, 452f);
         ghost.SetBaseAlpha(0f);
 
+        // three alternative girls waiting for the train: two chatting in the middle, one standing alone at the edge.
+        // The lonely one casts no shadow and does not breathe, like everyone the Registry forgot.
+        AddAlt(0, 230f, 1, true);
+        AddAlt(1, 340f, -1, true);
+        AddAlt(2, 820f, -1, false);
+
         // order: backdrop, train, ground, strip, back lights, people, front lights
         int i = 0;
         backdrop.transform.SetSiblingIndex(i++);
@@ -157,9 +165,20 @@ public class MainMenu : MonoBehaviour
         ground.transform.SetSiblingIndex(i++);
         strip.transform.SetSiblingIndex(i++);
         lighting.BackLayer.SetSiblingIndex(i++);
+        foreach (CharacterView a in alts) a.transform.SetSiblingIndex(i++);
         conductor.transform.SetSiblingIndex(i++);
         ghost.transform.SetSiblingIndex(i++);
         lighting.FrontLayer.SetSiblingIndex(i++);
+    }
+
+    void AddAlt(int look, float x, int facing, bool alive)
+    {
+        CharacterView a = CharacterView.Create(canvas.transform, CharacterArt.Alt(look), "MenuAlt" + look, alive, alive, Color.white);
+        a.SetFeet(x, 452f);
+        a.Face(facing);
+        a.SetMood("calm");
+        a.SetBaseAlpha(0f);
+        alts.Add(a);
     }
 
     void BuildUI()
@@ -406,6 +425,7 @@ public class MainMenu : MonoBehaviour
         lighting.SetDarkness(0.25f);
         foreach (MenuItemFX it in items) it.SetVisible(1f);
         conductor.SetBaseAlpha(1f);
+        foreach (CharacterView a in alts) a.SetBaseAlpha(1f);
         subtitleBg.color = Color.white;
     }
 
@@ -425,9 +445,11 @@ public class MainMenu : MonoBehaviour
         for (float e = 0f; e < 2f; e += Time.deltaTime)
         {
             conductor.SetBaseAlpha(Mathf.Clamp01(e / 2f));
+            foreach (CharacterView a in alts) a.SetBaseAlpha(Mathf.Clamp01(e / 2f));
             yield return null;
         }
         conductor.SetBaseAlpha(1f);
+        foreach (CharacterView a in alts) a.SetBaseAlpha(1f);
     }
 
     IEnumerator FadeLogo()
@@ -511,6 +533,13 @@ public class MainMenu : MonoBehaviour
 
         if (starting || SettingsPanel.IsOpen || CodexUI.IsOpen || AchievementUI.IsOpen) return;
 
+        // the girls on the platform look around now and then
+        if (alts.Count > 0 && Time.unscaledTime > nextAltTurn)
+        {
+            nextAltTurn = Time.unscaledTime + UnityEngine.Random.Range(4f, 9f);
+            AltIdle();
+        }
+
         // ambient secrets after some idle time
         if (idleTime > 8f && Time.unscaledTime > nextSecret)
         {
@@ -531,7 +560,7 @@ public class MainMenu : MonoBehaviour
         {
             case 0:   // a silhouette on the platform
             {
-                float x = UnityEngine.Random.value < 0.5f ? -300f : 120f;
+                float x = UnityEngine.Random.value < 0.5f ? -300f : 30f;
                 ghost.SetFeet(x, 452f);
                 yield return ghost.FadeTo(0.9f, 2.4f);
                 yield return new WaitForSeconds(2.2f);
@@ -550,6 +579,25 @@ public class MainMenu : MonoBehaviour
                 lighting.FlickerLantern(1.2f);
                 if (SoundFX.I != null) SoundFX.I.PowerDown();
                 break;
+        }
+    }
+
+    void AltIdle()
+    {
+        int i = UnityEngine.Random.Range(0, alts.Count);
+        CharacterView a = alts[i];
+        if (i < 2)
+        {
+            // the two friends: mostly face each other, sometimes glance at the train
+            bool lookAway = UnityEngine.Random.value < 0.35f;
+            a.Face(i == 0 ? (lookAway ? -1 : 1) : (lookAway ? 1 : -1));
+            a.SetTalking(!lookAway && UnityEngine.Random.value < 0.6f);
+        }
+        else
+        {
+            // the lonely one turns towards the conductor... and away again
+            a.Face(UnityEngine.Random.value < 0.5f ? -1 : 1);
+            if (SaveSystem.Data.settings.horrorEffects && UnityEngine.Random.value < 0.2f) StartCoroutine(a.Flicker(0.5f));
         }
     }
 

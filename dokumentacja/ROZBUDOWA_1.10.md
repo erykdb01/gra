@@ -31,6 +31,14 @@ Ta wersja dokłada nowego towarzysza, cztery nowe wydarzenia i ich konsekwencje 
 - Pomoc podnosi sumienie i reputację, ale Dyrekcja może potrącić 5 zł. W nocy 10 na peronie zostaje tylko pusty płaszcz.
 - Zostanie w okienku daje dyscyplinę, ale kosztuje sumienie.
 
+### 🖤 Menu główne: alternatywki na peronie
+- Na peronie w menu głównym czekają na pociąg trzy nowe pixel-artowe postacie w stylu alt:
+  - fioletowe włosy z turkusowym pasmem, czarna kurtka, plecak, choker i glany,
+  - turkusowy bob z grzywką, długi czarny płaszcz i torebka,
+  - różowe kucyki, czarna czapka i fioletowa bluza.
+- Dwie stoją razem i rozmawiają, czasem zerkają na pociąg. Trzecia stoi sama na skraju peronu. **Nie rzuca cienia i nie oddycha.** Czasem na chwilę migocze.
+- Postacie powstają w kodzie jak cała reszta grafiki (nowe fryzury, glany i choker w `CharacterArt`).
+
 ### 📰 Gazeta
 - 5 nowych nagłówków reaguje na nowe decyzje (pies, pomoc albo jej brak, telefon, nadgodziny).
 - Nagłówek „Zaginął pies dróżnika” znika, gdy Burek jest z tobą.
@@ -49,7 +57,7 @@ Ta wersja dokłada nowego towarzysza, cztery nowe wydarzenia i ich konsekwencje 
 | Telefon | noce 5, 8, 10, 11 (losowo) | od poziomu 3 |
 
 ## Zmienione pliki
-`Events/EventLibrary.cs`, `GameManager.cs`, `Localization/UkStrings.cs`, `Progression/AchievementSystem.cs`, `Progression/Codex.cs`, `Story/EndlessManager.cs`, `Story/Newspaper.cs`, `Story/StoryData.cs`, `Story/StoryFlag.cs`, `Story/StoryManager.cs`, `README.md`
+`CharacterArt.cs`, `Events/EventLibrary.cs`, `GameManager.cs`, `MainMenu.cs`, `Localization/UkStrings.cs`, `Progression/AchievementSystem.cs`, `Progression/Codex.cs`, `Story/EndlessManager.cs`, `Story/Newspaper.cs`, `Story/StoryData.cs`, `Story/StoryFlag.cs`, `Story/StoryManager.cs`, `README.md`
 
 ## Nowe pliki
 `Story/Companion.cs` (Burek), `Localization/UkStrings_4.cs` (ukraińskie teksty)
