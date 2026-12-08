@@ -89,11 +89,23 @@ public static class Newspaper
         H(80, "WSPOMNIENIE: KATASTROFA LINII 13", "REMEMBERED: THE LINE 13 DISASTER",
             "13 listopada 1987 skład wypadł z torów za stacją 12. Wśród ofiar matka, żona i córka kolejarza.", "On 13 November 1987 the train left the rails past station 12. Among the victims: a railwayman's mother, wife and daughter.", n => F(Flag.SawEmptyHome) || (n >= 9 && F(Flag.ReadConductorFile)));
 
+        // 1.10
+        H(59, "PIES DRÓŻNIKA ODNALEZIONY", "THE LINEMAN'S DOG FOUND",
+            "Kudłaty Burek pilnuje okienka na peronie 13. Dróżnik wciąż się nie odnalazł.", "Shaggy Burek guards the booth on platform 13. The lineman is still missing.", n => F(Flag.AdoptedDog));
+        H(57, "KONDUKTOR RATUJE STARUSZKĘ", "CONDUCTOR SAVES ELDERLY WOMAN",
+            "Opuścił okienko, żeby pomóc nieznajomej. Dyrekcja: \"Regulamin jest regulaminem\".", "He left his booth to help a stranger. The Directorate: \"Rules are rules\".", n => F(Flag.HelpedFainted));
+        H(56, "\"PATRZYŁ ZZA SZYBY\"", "\"HE WATCHED FROM BEHIND THE GLASS\"",
+            "Świadkowie oburzeni: konduktor nie ruszył się, gdy kobieta upadła na peron.", "Witnesses outraged: the conductor did not move when a woman collapsed on the platform.", n => F(Flag.IgnoredFainted) && !F(Flag.HelpedFainted));
+        H(60, "TELEFONY BEZ KABLI DZWONIĄ W NOCY", "PHONES WITHOUT CABLES RING AT NIGHT",
+            "Poczta Polska: \"Te linie odłączono w 1987 roku\". Mieszkańcy twierdzą, że słyszą w nich bliskich.", "The post office: \"Those lines were disconnected in 1987\". Residents say they hear their loved ones on them.", n => F(Flag.AnsweredPhone));
+        H(55, "TOWAROWY BEZ ŁADUNKU", "A FREIGHT TRAIN WITH NO CARGO",
+            "Kolejarze, którzy obsługują nocne kursy, nie chcą mówić, co słychać w wagonach.", "Railwaymen who crew the night runs will not say what can be heard inside the cars.", n => F(Flag.TookOvertime));
+
         // ---- filler ----
         H(10, "MRÓZ ŚCISKA", "THE FROST TIGHTENS", "Węgiel drożeje trzeci raz w tym miesiącu.", "Coal goes up for the third time this month.", n => true);
         H(10, "CENY CHLEBA W GÓRĘ", "BREAD PRICES UP", "Kolejki przed piekarniami od piątej rano.", "Queues outside bakeries from five in the morning.", n => true);
         H(10, "MGŁA NAD TORAMI", "FOG OVER THE TRACKS", "Maszyniści jadą na pamięć. \"Ta trasa sama się prowadzi\".", "Drivers go by memory. \"This route drives itself\".", n => true);
-        H(10, "ZAGINĄŁ PIES DRÓŻNIKA", "THE LINEMAN'S DOG IS MISSING", "Ostatni raz widziano go przy peronie 13. Szczekał na pusty wagon.", "Last seen near platform 13, barking at an empty car.", n => true);
+        H(10, "ZAGINĄŁ PIES DRÓŻNIKA", "THE LINEMAN'S DOG IS MISSING", "Ostatni raz widziano go przy peronie 13. Szczekał na pusty wagon.", "Last seen near platform 13, barking at an empty car.", n => !F(Flag.AdoptedDog));
         H(10, "KONCERT CHÓRU KOLEJARZY ODWOŁANY", "RAILWAYMEN'S CHOIR CONCERT CANCELLED", "Połowa chórzystów nie pamięta, że się zapisała.", "Half the singers do not remember signing up.", n => n >= 3);
         H(10, "NA DWORCU ZNALEZIONO 13 WALIZEK", "13 SUITCASES FOUND AT THE STATION", "Wszystkie puste. Wszystkie podpisane tym samym nazwiskiem.", "All empty. All labelled with the same name.", n => n >= 5);
     }

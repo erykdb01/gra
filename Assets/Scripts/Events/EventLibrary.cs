@@ -30,6 +30,8 @@ public static class EventLibrary
         if (level >= 5) { l.Add("remember"); }
         if (level >= 2) { l.Add("cold_snap"); l.Add("stowaway"); }
         if (level >= 3) { l.Add("lost_wallet"); }
+        if (level >= 2) { l.Add("dog"); l.Add("fainted"); }
+        if (level >= 3) { l.Add("phone"); }
         return l;
     }
 
@@ -46,6 +48,8 @@ public static class EventLibrary
             case "telegram":    return c.StoryMode;
             case "letter":      return c.StoryMode && Economy.AliveCount > 0 && !Economy.HomeRevealed;
             case "audit":       return c.StoryMode;
+            case "dog":         return !StoryFlags.Has(Flag.AdoptedDog) && !StoryFlags.Has(Flag.ChasedDog);
+            case "overtime":    return c.StoryMode && Economy.Active;
             default:            return true;
         }
     }
@@ -80,6 +84,10 @@ public static class EventLibrary
             case "lost_wallet":   yield return LostWallet(c); break;
             case "audit":         yield return Audit(c); break;
             case "mirror_booth":  yield return MirrorBooth(c); break;
+            case "dog":           yield return Dog(c); break;
+            case "phone":         yield return Phone(c); break;
+            case "overtime":      yield return Overtime(c); break;
+            case "fainted":       yield return Fainted(c); break;
         }
         if (c.RefreshHud != null) c.RefreshHud();
     }
@@ -599,5 +607,169 @@ public static class EventLibrary
         }
         c.lighting.SetDarkness(0f);
         Codex.Unlock("evt_glass");
+    }
+
+    // ---------------- 1.10: the dog, the telephone, overtime, the fainted traveller ----------------
+
+    // The lineman's dog comes out from under the bench. Taken in, he stays by the booth and reacts to the queue (see Companion).
+    static IEnumerator Dog(GameContext c)
+    {
+        if (SoundFX.I != null) SoundFX.I.Footstep();
+        yield return Choice(c, Loc.T("PIES NA PERONIE", "A DOG ON THE PLATFORM"),
+            Loc.T("Spod ławki wychodzi kudłaty pies w kolejarskiej obroży. Na blaszce ktoś wybił: \"BUREK. DRÓŻNIKÓWKA 13\". Jest chudy i mokry od mgły. Patrzy na twoją kanapkę, potem na kolejkę, i cicho warczy na kogoś, kogo ty nie widzisz.",
+                  "A shaggy dog in a railway collar comes out from under the bench. Someone has stamped the tag: \"BUREK. LINEMAN'S HUT 13\". He is thin and wet from the fog. He looks at your sandwich, then at the queue, and growls quietly at someone you cannot see."),
+            Loc.T("PODZIEL SIĘ KANAPKĄ", "SHARE YOUR SANDWICH"), Loc.T("PRZEGOŃ GO", "CHASE HIM AWAY"));
+        if (c.overlay.Choice == 0)
+        {
+            StoryFlags.Set(Flag.AdoptedDog);
+            PlayerStats.AddConscience(1);
+            PlayerStats.Relax(4);
+            Codex.Unlock("ppl_burek");
+            AchievementSystem.Unlock("friend");
+            Note(Loc.T("BUREK", "BUREK"), Loc.T("Burek zostaje. Siada przy okienku i uważnie przygląda się kolejce.", "Burek stays. He sits by the window and watches the queue closely."), Amber);
+        }
+        else
+        {
+            StoryFlags.Set(Flag.ChasedDog);
+            PlayerStats.AddDiscipline(1);
+            PlayerStats.AddStress(1);
+            Note(Loc.T("PIES", "THE DOG"), Loc.T("Pies odchodzi wzdłuż torów. Na peronie robi się ciszej. Za cicho.", "The dog walks off along the tracks. The platform grows quieter. Too quiet."), Amber);
+        }
+        Codex.Unlock("evt_dog");
+    }
+
+    // The telephone in the stationmaster's hut rings, though its cable was cut years ago.
+    static IEnumerator Phone(GameContext c)
+    {
+        bool late = c.StoryMode ? c.nightNumber >= 8 : (c.day != null && c.day.level >= 6);
+        for (int i = 0; i < 3; i++)
+        {
+            if (SoundFX.I != null) SoundFX.I.Tick();
+            yield return new WaitForSeconds(0.35f);
+        }
+        yield return Choice(c, Loc.T("TELEFON", "THE TELEPHONE"),
+            Loc.T("W budce zawiadowcy dzwoni telefon. Kabel jest przecięty od lat, widać to nawet stąd. Telefon dzwoni dalej. Trzynaście sygnałów i znowu od początku.",
+                  "The telephone in the stationmaster's hut is ringing. Its cable was cut years ago, you can see it even from here. The telephone keeps ringing. Thirteen rings, then it starts again."),
+            Loc.T("ODBIERZ", "ANSWER"), Loc.T("NIE ODBIERAJ", "LET IT RING"));
+
+        if (c.overlay.Choice == 0)
+        {
+            StoryFlags.Set(Flag.AnsweredPhone);
+            string body;
+            if (late && c.StoryMode)
+            {
+                StoryFlags.Set(Flag.HeardEwaOnPhone);
+                body = Loc.T("Szum, potem kobiecy głos, który znasz lepiej niż własny:\n\n\"Jasiu? Tak tu zimno. Zosia pyta, czemu nie wsiadłeś. Przyjdź na peron, jak skończysz. Poczekamy.\"\n\nPołączenie się urywa. Słuchawka pokryta jest szronem.",
+                             "Static, then a woman's voice you know better than your own:\n\n\"Jasiu? It is so cold here. Zosia asks why you did not get on. Come to the platform when you are done. We will wait.\"\n\nThe line goes dead. The receiver is covered in frost.");
+                PlayerStats.AddStress(6);
+                PlayerStats.AddConscience(1);
+                if (SoundFX.I != null) SoundFX.I.Whisper();
+                AchievementSystem.Unlock("phone_313");
+            }
+            else
+            {
+                switch (Random.Range(0, 3))
+                {
+                    case 0:
+                        body = Loc.T("\"Tu Dyrekcja. Ilu pasażerów na peronie?\" Odpowiadasz. Po drugiej stronie długa cisza. \"Błąd. Powinno być o jednego więcej.\" Trzask odkładanej słuchawki.",
+                                     "\"Directorate here. How many passengers on the platform?\" You answer. A long silence on the other end. \"Wrong. There should be one more.\" The click of a receiver being put down.");
+                        PlayerStats.AddStress(3);
+                        PlayerStats.AddDiscipline(1);
+                        break;
+                    case 1:
+                        body = Loc.T("Ktoś monotonnie czyta nazwiska, jedno po drugim. Rozpoznajesz kilka osób z dzisiejszej kolejki. Ostatnie nazwisko na liście to twoje.",
+                                     "Someone is reading out names in a monotone, one after another. You recognise a few people from tonight's queue. The last name on the list is yours.");
+                        PlayerStats.AddStress(4);
+                        SkillSystem.Give(Skill.Composure, 5);
+                        break;
+                    default:
+                        body = Loc.T("W słuchawce jest tylko oddech. Spokojny, równy. Po chwili słyszysz w niej swój własny głos, który mówi: \"Następny, proszę\".",
+                                     "There is only breathing on the line. Calm, steady. After a while you hear your own voice in it, saying: \"Next, please\".");
+                        PlayerStats.AddStress(2);
+                        SkillSystem.Give(Skill.Observation, 5);
+                        break;
+                }
+            }
+            yield return Choice(c, Loc.T("TELEFON", "THE TELEPHONE"), body, Loc.T("ODŁÓŻ SŁUCHAWKĘ", "HANG UP"), null, true);
+        }
+        else
+        {
+            PlayerStats.AddStress(2);
+            Note(Loc.T("TELEFON", "THE TELEPHONE"), Loc.T("Telefon dzwoni jeszcze długo. Potem milknie, a w budce ktoś zaczyna chodzić.", "The telephone rings for a long time. Then it stops, and someone starts pacing inside the hut."), Amber);
+        }
+        Codex.Unlock("evt_phone");
+    }
+
+    // The stationmaster offers paid overtime with a freight train nobody else will touch.
+    static IEnumerator Overtime(GameContext c)
+    {
+        if (SoundFX.I != null) SoundFX.I.Knock();
+        bool late = c.nightNumber >= 7;
+        string body = late
+            ? Loc.T("Zawiadowca stacji puka w szybę. \"Towarowy znowu nie ma obsady. Trzynaście wagonów, w papierach żadnego ładunku. 15 zł do ręki. Tylko nie zaglądaj do środka. I nie odpowiadaj, jak ktoś zawoła.\"",
+                    "The stationmaster knocks on the glass. \"The freight train has no crew again. Thirteen cars, no cargo on the papers. 15 zł cash. Just don't look inside. And don't answer if someone calls.\"")
+            : Loc.T("Zawiadowca stacji, starszy pan w czapce sprzed wojny, puka w szybę. \"Nocny towarowy nie ma obsady. Zostaniesz po zmianie? Płacę 15 zł do ręki. Tylko nie pytaj, co wiezie.\"",
+                    "The stationmaster, an old man in a pre-war cap, knocks on the glass. \"The night freight has no crew. Will you stay after your shift? 15 zł cash. Just don't ask what it carries.\"");
+        yield return Choice(c, Loc.T("NADGODZINY", "OVERTIME"), body,
+            Loc.T("ZOSTAŃ PO ZMIANIE (+15 zł)", "STAY AFTER THE SHIFT (+15 zł)"), Loc.T("ODMÓW, WRACASZ DO DOMU", "REFUSE, YOU ARE GOING HOME"));
+        if (c.overlay.Choice == 0)
+        {
+            StoryFlags.Set(Flag.TookOvertime);
+            StoryFlags.Set(Flag.Overtime(c.nightNumber));
+            Economy.NightBonus += 15;
+            Economy.NightNotes.Add(Loc.T("Nadgodziny przy nocnym towarowym: +15 zł.", "Overtime with the night freight: +15 zł."));
+            PlayerStats.AddStress(late ? 10 : 7);
+            if (StoryFlags.CountWithPrefix("Overtime_") >= 3) AchievementSystem.Unlock("overtime");
+            Note(Loc.T("NADGODZINY", "OVERTIME"), Loc.T("Zawiadowca kiwa głową. Zmęczenie przyjdzie później, pieniądze rano.", "The stationmaster nods. The tiredness will come later, the money in the morning."), Amber);
+        }
+        else
+        {
+            PlayerStats.Relax(4);
+        }
+        Codex.Unlock("evt_overtime");
+    }
+
+    // An old woman in the queue collapses. The rules forbid leaving the booth during the check.
+    static IEnumerator Fainted(GameContext c)
+    {
+        if (SoundFX.I != null) SoundFX.I.Footstep();
+        c.horror.Bump(1.5f, 0.3f);
+        yield return Choice(c, Loc.T("ZASŁABNIĘCIE", "A FAINTING"),
+            Loc.T("Starsza kobieta w kolejce osuwa się na peron. Ktoś krzyczy. Regulamin zabrania opuszczania okienka w trakcie odprawy, a kolejka zaczyna się niecierpliwić.",
+                  "An old woman in the queue collapses onto the platform. Someone shouts. The rules forbid leaving the booth during the check, and the queue is growing impatient."),
+            Loc.T("WYJDŹ I POMÓŻ JEJ", "GO OUT AND HELP HER"), Loc.T("ZOSTAŃ PRZY OKIENKU", "STAY AT THE BOOTH"));
+        bool late = c.StoryMode && c.nightNumber >= 9;
+        if (c.overlay.Choice == 0)
+        {
+            StoryFlags.Set(Flag.HelpedFainted);
+            PlayerStats.AddConscience(1);
+            PlayerStats.AddReputation(2);
+            SkillSystem.Give(Skill.Composure, 5);
+            AchievementSystem.Unlock("samaritan");
+            if (late)
+            {
+                PlayerStats.AddStress(4);
+                Note(Loc.T("ZASŁABNIĘCIE", "A FAINTING"), Loc.T("Kiedy podnosisz jej głowę, nie czujesz żadnego ciężaru. Na peronie leży tylko pusty płaszcz.", "When you lift her head, you feel no weight at all. Only an empty coat lies on the platform."), Red);
+            }
+            else if (Economy.Active && Random.value < 0.3f)
+            {
+                Economy.NightBonus -= 5;
+                Note(Loc.T("ZASŁABNIĘCIE", "A FAINTING"), Loc.T("Kobieta dochodzi do siebie. Dyrekcja i tak potrąca 5 zł za opuszczenie stanowiska.", "The woman comes round. The Directorate still docks 5 zł for leaving your post."), Amber);
+            }
+            else
+            {
+                PlayerStats.Relax(2);
+                Note(Loc.T("ZASŁABNIĘCIE", "A FAINTING"), Loc.T("Kobieta otwiera oczy i ściska twoją dłoń. Ma lodowate palce, ale się uśmiecha.", "The woman opens her eyes and squeezes your hand. Her fingers are icy, but she smiles."), Amber);
+            }
+        }
+        else
+        {
+            StoryFlags.Set(Flag.IgnoredFainted);
+            PlayerStats.AddDiscipline(1);
+            PlayerStats.AddConscience(-1);
+            PlayerStats.AddStress(3);
+            Note(Loc.T("ZASŁABNIĘCIE", "A FAINTING"), Loc.T("Ktoś inny ją podnosi. Potem długo patrzy na ciebie przez szybę i nic nie mówi.", "Someone else helps her up. Then they look at you through the glass for a long time and say nothing."), Red);
+        }
+        Codex.Unlock("evt_faint");
     }
 }

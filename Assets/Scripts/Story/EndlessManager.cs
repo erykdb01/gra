@@ -15,6 +15,7 @@ public static class EndlessManager
         SkillSystem.Bind(SaveSystem.Data.endless.skillXp);
         StoryFlags.Clear();
         AchievementSystem.ResetRunCounters();
+        Companion.ResetRunCounters();
     }
 
     static readonly string[][] rules =

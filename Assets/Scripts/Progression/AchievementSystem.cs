@@ -65,6 +65,11 @@ public static class AchievementSystem
         A("evicted", "EKSMISJA", "EVICTED", "Strać mieszkanie przez niezapłacony czynsz.", "Lose the flat over unpaid rent.", true);
         A("empty_home", "PUSTE MIESZKANIE", "THE EMPTY FLAT", "Spójrz na zdjęcie rodzinne.", "Look at the family photo.", true);
         A("daughter", "TATO?", "DAD?", "Wpuść Zosię do pociągu.", "Let Zosia board the train.", true);
+        A("friend", "PRZYJACIEL", "A FRIEND", "Przygarnij psa dróżnika.", "Take in the lineman's dog.");
+        A("good_dog", "MĄDRY PIES", "GOOD BOY", "Burek ostrzeże cię 10 razy w jednej rozgrywce.", "Let Burek warn you 10 times in one run.");
+        A("samaritan", "SAMARYTANIN", "GOOD SAMARITAN", "Opuść okienko, żeby pomóc komuś na peronie.", "Leave the booth to help someone on the platform.");
+        A("overtime", "NADGODZINY", "OVERTIME", "Weź nadgodziny przy towarowym trzy razy.", "Take freight overtime three times.");
+        A("phone_313", "ZAMIEJSCOWA", "LONG DISTANCE", "Odbierz telefon, który nie powinien dzwonić.", "Answer a phone that should not ring.", true);
         A("insomnia", "BEZSENNOŚĆ", "INSOMNIA", "Zostaw menu głównego włączone na dwie minuty.", "Leave the main menu running for two minutes.", true);
     }
 

@@ -8,7 +8,7 @@ Pixel-artowy horror psychologiczny, tajemnica i gra narracyjna w stylu *Papers, 
 
 Gra działa po polsku, angielsku i ukraińsku (przełącznik w menu głównym i w ustawieniach). Cała grafika, cały dźwięk i cała muzyka są generowane w kodzie, więc projekt nie zawiera zewnętrznych plików graficznych ani audio.
 
-**Wersja:** pełna przebudowa (19 września 2026)
+**Wersja:** 1.10 (8 grudnia 2026). Co nowego: [dokumentacja/ROZBUDOWA_1.10.md](dokumentacja/ROZBUDOWA_1.10.md)
 **Silnik:** Unity 6 (6000.6.0f1), URP 2D, TextMeshPro, Input System
 **Platforma:** Windows (Desktop)
 
@@ -125,7 +125,7 @@ Dostępnych jest od 4 do 6 pytań (liczba zależy od umiejętności Przesłuchan
 
 Pociąg jest osobnym bohaterem. Ma pięć parametrów: **integralność, temperaturę, prąd, ciśnienie i sygnał**. Potrafi zgasnąć, migotać, otworzyć drzwi w trakcie jazdy albo pokazać zły numer linii.
 
-**18 wydarzeń** (15 losowych i 3 fabularne), m.in.: awaria światła, pukanie z wagonu 13, zatrzymany zegar, 14 pasażerów, zdjęcie konduktora na cudzym dowodzie, zmiana dokumentu na oczach gracza, radio z nieznanego nadajnika, teczka konduktora i terminal Rejestru. Wiele z nich to wybory moralne, które ustawiają flagi, stres, XP i wpisy w Kodeksie.
+**29 wydarzeń** (26 losowych i 3 fabularne), m.in.: awaria światła, pukanie z wagonu 13, zatrzymany zegar, 14 pasażerów, zdjęcie konduktora na cudzym dowodzie, zmiana dokumentu na oczach gracza, radio z nieznanego nadajnika, teczka konduktora i terminal Rejestru, a od wersji 1.10 także pies dróżnika, telefon z przeciętym kablem, nadgodziny przy towarowym i zasłabnięcie na peronie. Wiele z nich to wybory moralne, które ustawiają flagi, stres, XP i wpisy w Kodeksie.
 
 ## Zakończenia
 
@@ -143,7 +143,7 @@ W ostatniej nocy, po 12 zwykłych pasażerach, na peronie zostaje jeden: ty. Nap
 
 - **Menu główne:** filmowe intro (pociąg wjeżdża na stację, logo LINIA 13) oraz ukryte sekrety, jeśli chwilę poczekasz (sylwetka na peronie, otwarte drzwi w pociągu, migotanie świateł i licznik "PASAŻERÓW: 13 → 14").
 - **Kodeks:** 8 kategorii, wpisy odblokowują się w trakcie gry, zablokowane pokazują "???".
-- **Osiągnięcia:** 28 sztuk, w tym sekretne ukryte pod "???".
+- **Osiągnięcia:** 44 sztuki, w tym sekretne ukryte pod "???".
 - **Pauza (ESC):** Kontynuuj, Kodeks, Ustawienia, Powtórz noc, Menu główne. Powtórz noc i Menu wymagają drugiego kliknięcia jako potwierdzenia.
 - **Ustawienia:** głośność główna, muzyki i efektów, pełny ekran, rozdzielczość, język, trzęsienie ekranu, efekty grozy, tempo tekstu.
 - **Zapis:** plik JSON `ostatni_peron_save.json` w folderze `Application.persistentDataPath`. Zapis jest atomowy (z kopią `.bak`), więc awaria w trakcie zapisu nie psuje postępów.

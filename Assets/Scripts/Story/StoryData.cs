@@ -67,6 +67,7 @@ public static class StoryData
         W(d, 65, 35, 0, 0, 0, 0, 0, 0); Allow(d, PassengerTruth.Alive);
         d.forgeChance = 0.3f; d.pleaChance = 0.25f; d.eventCount = 1;
         d.events.AddRange(new[] { "flicker", "lost_wallet" });
+        d.scriptedEvents.Add(new ScriptedEvent(3, "dog"));
         d.scripted.Add(new ScriptedSlot(4, "marek_1"));
         d.scripted.Add(new ScriptedSlot(9, "piotr_1"));
         d.codexAtStart = new[] { "doc_manifest", "ppl_marek", "ppl_piotr", "ano_seal" };
@@ -84,7 +85,7 @@ public static class StoryData
             "04.11.1998", 63, 4);
         W(d, 45, 20, 35, 0, 0, 0, 0, 0); Allow(d, PassengerTruth.Alive);
         d.forgeChance = 0.2f; d.pleaChance = 0.3f; d.eventCount = 1; d.anomalyChance = 0.15f;
-        d.events.AddRange(new[] { "blackout", "vanish", "wrong_line", "stowaway", "letter" });
+        d.events.AddRange(new[] { "blackout", "vanish", "wrong_line", "stowaway", "letter", "overtime" });
         d.scripted.Add(new ScriptedSlot(1, "nodocs_1"));
         d.scripted.Add(new ScriptedSlot(10, "lena_1"));
         d.codexAtStart = new[] { "ano_nonex", "doc_medical", "ppl_nodocs", "ppl_lena", "lore_records" };
@@ -101,7 +102,7 @@ public static class StoryData
             "05.11.1998", 127, 3);
         W(d, 35, 15, 20, 0, 0, 30, 0, 0); Allow(d, PassengerTruth.Alive);
         d.forgeChance = 0.25f; d.pleaChance = 0.4f; d.orderChance = 0.05f; d.eventCount = 1; d.anomalyChance = 0.2f;
-        d.events.AddRange(new[] { "seen_before", "door_open", "telegram" });
+        d.events.AddRange(new[] { "seen_before", "door_open", "telegram", "fainted" });
         d.scriptedEvents.Add(new ScriptedEvent(8, "audit"));
         d.bribeChance = 0.22f;
         d.scripted.Add(new ScriptedSlot(0, "kruk_1"));
@@ -121,7 +122,7 @@ public static class StoryData
             "06.11.1998", 255, 4);
         W(d, 30, 25, 15, 10, 5, 10, 5, 0); Allow(d, PassengerTruth.Alive, PassengerTruth.Dead);
         d.forgeChance = 0.2f; d.pleaChance = 0.35f; d.orderChance = 0.05f; d.eventCount = 2; d.anomalyChance = 0.25f;
-        d.events.AddRange(new[] { "clock_stop", "train_stop", "extra_person", "knock", "flicker", "cold_snap", "letter" });
+        d.events.AddRange(new[] { "clock_stop", "train_stop", "extra_person", "knock", "flicker", "cold_snap", "letter", "phone" });
         d.scripted.Add(new ScriptedSlot(11, "grey_1"));
         d.scripted.Add(new ScriptedSlot(5, "anna_3"));
         d.codexAtStart = new[] { "doc_travel", "evt_clock", "ano_altered", "ano_loop", "ano_echo" };
@@ -139,7 +140,7 @@ public static class StoryData
             "07.11.1998", 511, 4);
         W(d, 25, 15, 10, 35, 5, 5, 5, 0); Allow(d, PassengerTruth.Alive, PassengerTruth.Dead);
         d.forgeChance = 0.2f; d.pleaChance = 0.4f; d.orderChance = 0.12f; d.eventCount = 2; d.anomalyChance = 0.3f;
-        d.events.AddRange(new[] { "blackout", "doc_change", "radio", "wrong_line", "telegram", "stowaway" });
+        d.events.AddRange(new[] { "blackout", "doc_change", "radio", "wrong_line", "telegram", "stowaway", "overtime" });
         d.scripted.Add(new ScriptedSlot(2, "piotr_2"));
         d.scripted.Add(new ScriptedSlot(8, "marek_2"));
         d.codexAtStart = new[] { "doc_orders", "ano_signature", "loc_registryhall" };
@@ -157,7 +158,7 @@ public static class StoryData
             "08.11.1998", 511, 4);
         W(d, 25, 20, 10, 10, 5, 10, 10, 10); Allow(d, PassengerTruth.Alive, PassengerTruth.Dead);
         d.forgeChance = 0.2f; d.pleaChance = 0.4f; d.orderChance = 0.1f; d.eventCount = 2; d.anomalyChance = 0.3f;
-        d.events.AddRange(new[] { "knock", "count14", "photo_you", "door_open", "cold_snap", "lost_wallet" });
+        d.events.AddRange(new[] { "knock", "count14", "photo_you", "door_open", "cold_snap", "lost_wallet", "fainted" });
         d.scriptedEvents.Add(new ScriptedEvent(6, "car13"));
         d.scripted.Add(new ScriptedSlot(5, "lena_2"));
         d.scripted.Add(new ScriptedSlot(9, "nodocs_2"));
@@ -176,7 +177,7 @@ public static class StoryData
             "09.11.1998", 511, 4);
         W(d, 30, 10, 10, 5, 5, 10, 25, 5); Allow(d, PassengerTruth.Alive);
         d.forgeChance = 0.2f; d.pleaChance = 0.6f; d.orderChance = 0.1f; d.eventCount = 2; d.anomalyChance = 0.3f;
-        d.events.AddRange(new[] { "remember", "radio", "door_open", "wrong_line", "seen_before", "letter", "telegram" });
+        d.events.AddRange(new[] { "remember", "radio", "door_open", "wrong_line", "seen_before", "letter", "telegram", "phone" });
         d.scripted.Add(new ScriptedSlot(6, "anna_4"));
         d.scripted.Add(new ScriptedSlot(11, "grey_2"));
         d.codexAtStart = new[] { "lore_line13b", "lore_admit", "evt_memory" };
@@ -194,7 +195,7 @@ public static class StoryData
             "10.11.1998", 511, 3);
         W(d, 25, 10, 10, 10, 25, 5, 10, 5); Allow(d, PassengerTruth.Alive, PassengerTruth.Altered);
         d.forgeChance = 0.2f; d.pleaChance = 0.4f; d.orderChance = 0.1f; d.eventCount = 3; d.anomalyChance = 0.4f;
-        d.events.AddRange(new[] { "doc_change", "clock_stop", "vanish", "photo_you", "extra_person", "count14", "mirror_booth", "letter" });
+        d.events.AddRange(new[] { "doc_change", "clock_stop", "vanish", "photo_you", "extra_person", "count14", "mirror_booth", "letter", "overtime" });
         d.scripted.Add(new ScriptedSlot(3, "marek_3"));
         d.scripted.Add(new ScriptedSlot(11, "piotr_3"));
         d.codexAtStart = new[] { "lore_loop", "evt_photo", "evt_text" };
@@ -211,7 +212,7 @@ public static class StoryData
             "11.11.1998", 511, 3);
         W(d, 25, 10, 10, 10, 10, 10, 10, 15); Allow(d, PassengerTruth.Alive, PassengerTruth.Altered);
         d.forgeChance = 0.2f; d.pleaChance = 0.5f; d.orderChance = 0.12f; d.eventCount = 2; d.anomalyChance = 0.4f;
-        d.events.AddRange(new[] { "photo_you", "remember", "knock", "doc_change", "mirror_booth", "cold_snap" });
+        d.events.AddRange(new[] { "photo_you", "remember", "knock", "doc_change", "mirror_booth", "cold_snap", "phone", "fainted" });
         d.scripted.Add(new ScriptedSlot(10, "zosia_1"));
         d.scriptedEvents.Add(new ScriptedEvent(7, "conductor_file"));
         d.scripted.Add(new ScriptedSlot(7, "lena_3"));
@@ -232,7 +233,7 @@ public static class StoryData
             "12.11.1998", 511, -1);
         W(d, 20, 15, 10, 10, 10, 10, 15, 10); Allow(d, PassengerTruth.Alive);
         d.judged = false; d.pleaChance = 0.7f; d.forgeChance = 0.1f; d.eventCount = 2; d.anomalyChance = 0.4f;
-        d.events.AddRange(new[] { "remember", "knock", "vanish", "radio", "clock_stop", "letter", "mirror_booth" });
+        d.events.AddRange(new[] { "remember", "knock", "vanish", "radio", "clock_stop", "letter", "mirror_booth", "phone" });
         d.scripted.Add(new ScriptedSlot(4, "anna_5"));
         d.scripted.Add(new ScriptedSlot(8, "marek_4"));
         d.scripted.Add(new ScriptedSlot(10, "lena_4"));

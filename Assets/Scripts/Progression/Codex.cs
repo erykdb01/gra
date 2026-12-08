@@ -280,6 +280,23 @@ public static class Codex
             "13.11.1987 pociąg Linii 13 wypadł z torów za stacją 12. Zginęły trzy osoby z rodziny kolejarza. Kolejarz był na służbie. Od tamtej pory płaci czynsz za mieszkanie, w którym nikt nie mieszka.",
             "On 13.11.1987 the Line 13 train left the rails past station 12. Three members of a railwayman's family died. The railwayman was on duty. Ever since, he has paid rent for a flat where no one lives.");
 
+        // ---- 1.10: the dog, the telephone, overtime, the fainted traveller ----
+        Add("ppl_burek", CodexCategory.People, "Burek", "Burek",
+            "Kudłaty pies w kolejarskiej obroży z blaszką \"DRÓŻNIKÓWKA 13\". Merda na żywych, skomle przy zmarłych, a nieistniejących nie zauważa wcale. Dróżnik, do którego należał, zaginął jesienią 1987 roku.",
+            "A shaggy dog in a railway collar with a tag that reads \"LINEMAN'S HUT 13\". He wags at the living, whines at the dead and does not notice the non-existent at all. The lineman he belonged to went missing in the autumn of 1987.");
+        Add("evt_dog", CodexCategory.Events, "Pies na peronie", "A Dog on the Platform",
+            "Psy czują to, czego nie ma w dokumentach. Pies przy okienku nie zawsze zareaguje, ale nigdy nie skłamie. Bilet i zasada nocy wciąż należą do ciebie.",
+            "Dogs sense what the documents leave out. A dog by the booth will not always react, but it will never lie. The ticket and the rule of the night are still yours to judge.");
+        Add("evt_phone", CodexCategory.Events, "Telefon w budce", "The Telephone in the Hut",
+            "Telefon zawiadowcy ma przecięty kabel, a mimo to dzwoni zawsze trzynaście razy. Kto odbiera, słyszy Dyrekcję, listę nazwisk albo kogoś, kogo nie powinien już usłyszeć.",
+            "The stationmaster's telephone has a cut cable, yet it always rings thirteen times. Whoever answers hears the Directorate, a list of names, or someone they should no longer be able to hear.");
+        Add("evt_overtime", CodexCategory.Events, "Nadgodziny", "Overtime",
+            "Zawiadowca płaci 15 zł za obsadę nocnego towarowego. W papierach składu nigdy nie ma ładunku, a mimo to wagony są ciężkie.",
+            "The stationmaster pays 15 zł to crew the night freight. The papers never list any cargo, and yet the cars are heavy.");
+        Add("evt_faint", CodexCategory.Events, "Zasłabnięcie", "A Fainting",
+            "Regulamin zabrania opuszczania okienka w trakcie odprawy. Regulamin nie mówi, co zrobić, gdy ktoś upada na peron.",
+            "The rules forbid leaving the booth during the check. The rules do not say what to do when someone falls on the platform.");
+
         // ---- RULES: one entry per story night ----
         for (int i = 0; i < StoryData.Nights.Count; i++)
         {

@@ -31,6 +31,16 @@ public static class Flag
     public const string ThrewOutStowaway = "ThrewOutStowaway";
     public const string HidStowaway = "HidStowaway";
     public const string ReadLetter = "ReadLetter";
+    // 1.10: the lineman's dog, the booth telephone, overtime, the fainted traveller
+    public const string AdoptedDog = "AdoptedDog";
+    public const string ChasedDog = "ChasedDog";
+    public const string AnsweredPhone = "AnsweredPhone";
+    public const string HeardEwaOnPhone = "HeardEwaOnPhone";
+    public const string TookOvertime = "TookOvertime";
+    public const string HelpedFainted = "HelpedFainted";
+    public const string IgnoredFainted = "IgnoredFainted";
+
+    public static string Overtime(int night) { return "Overtime_" + night; }
 
     public static string Helped(string who) { return "HelpedPassenger_" + who; }
     public static string Denied(string who) { return "DeniedPassenger_" + who; }

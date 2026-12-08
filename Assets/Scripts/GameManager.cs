@@ -541,6 +541,7 @@ public class GameManager : MonoBehaviour
         if (!string.IsNullOrEmpty(current.codexOnMeet)) Codex.Unlock(current.codexOnMeet);
         AchievementSystem.OnPassengerMet(current);
         if (current.isPlayer) Codex.Unlock("unk_you", true);
+        Companion.OnPassengerArrives(current, day);
 
         // a dead passenger may frighten the conductor (rare)
         if (current.scaresOnArrival && !isPlayer)

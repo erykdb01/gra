@@ -21,6 +21,7 @@ public static class StoryManager
         StoryFlags.LoadFrom(s.flags);
         SkillSystem.Bind(s.skillXp);
         AchievementSystem.ResetRunCounters();
+        Companion.ResetRunCounters();
 
         int night = GameState.ForcedNight >= 0 ? GameState.ForcedNight : s.night;
         GameState.ForcedNight = -1;

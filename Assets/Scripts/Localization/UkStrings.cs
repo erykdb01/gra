@@ -13,6 +13,7 @@ public static partial class UkStrings
         Add1(map);
         Add2(map);
         Add3(map);
+        Add4(map);
     }
 
     /// <summary>Ukrainian text for a Polish key; falls back to English if missing.</summary>
